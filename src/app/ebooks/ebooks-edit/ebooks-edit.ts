@@ -32,7 +32,7 @@ export class EbooksEdit implements OnInit {
     //console.log(id);
     const ebookToEdit = this.service.getEbookById(+id!);
     if(ebookToEdit != undefined)
-      this.ebook = ebookToEdit;
+      this.ebook =  { ...ebookToEdit };
   }
 
 }

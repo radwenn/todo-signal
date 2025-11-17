@@ -1,41 +1,46 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal, computed } from '@angular/core';
 import { Ebook } from './ebook';
-import { Subject } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class EbookService {
-  private ebooks : Ebook[] = [
-    {id : 1, title : 'Atomic Habits', author : 'James Clear', price : 30},
-    {id : 2, title : 'The slight edge', author : 'Jeff Olsen', price : 25}
-  ];
-  ebooksUpdated = new Subject<Ebook[]>();
 
-  getEbooks(){
-    return [...this.ebooks];
-  }
+ 
+  ebooks = signal<Ebook[]>([
+    { id: 1, title: 'Atomic Habits', author: 'James Clear', price: 30 },
+    { id: 2, title: 'The Slight Edge', author: 'Jeff Olsen', price: 25 }
+  ]);
 
-  getEbookById(id : number) : Ebook | undefined{
-    return this.ebooks.find(ebook=>ebook.id === id);
-  }
-
-  getLastId(): number{
-    return this.ebooks[this.ebooks.length - 1].id
-  }
-
-  addEbook(ebook : Ebook) : void{
-    this.ebooks = [...this.ebooks, ebook];
-  }
-
-  editEbook(ebook : Ebook) : void{
-    this.ebooks = this.ebooks.map(e => e.id === ebook.id?ebook:e);
-  }
-
-  deleteEbook(id : number){
-    this.ebooks = this.ebooks.filter(ebook => ebook.id !== id);
-    console.log(this.ebooks);
-    this.ebooksUpdated.next([...this.ebooks]);
-  }
   
+  lastId = computed(() => {
+    const list = this.ebooks();
+    return list.length ? list[list.length - 1].id : 0;
+  });
+
+  getEbooks() {
+    return this.ebooks();
+  }
+
+  getEbookById(id: number) {
+    return this.ebooks().find(e => e.id === id);
+  }
+
+  addEbook(ebook: Ebook) {
+    this.ebooks.update(list => [...list, ebook]);
+  }
+
+  editEbook(updated: Ebook) {
+    this.ebooks.update(list =>
+      list.map(e => e.id === updated.id ? updated : e)
+    );
+  }
+
+  deleteEbook(id: number) {
+    this.ebooks.update(list =>
+      list.filter(e => e.id !== id)
+    );
+  }
+
 }

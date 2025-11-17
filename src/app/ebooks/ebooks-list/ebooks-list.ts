@@ -8,22 +8,17 @@ import { EbookService } from '../ebook-service';
   templateUrl: './ebooks-list.html',
   styleUrl: './ebooks-list.css'
 })
-export class EbooksList implements OnInit {
+export class EbooksList {
   ebooks : Ebook[] = [];
   //private ebookServc = inject(EbookService);
 
-  constructor(private ebookSrvc : EbookService){
+  constructor(public ebookSrvc : EbookService){
   }
 
   deleteEbook(id : number){
     this.ebookSrvc.deleteEbook(id);
   }
 
-  ngOnInit(): void {
-    this.ebooks = this.ebookSrvc.getEbooks();
-    this.ebookSrvc.ebooksUpdated.subscribe(
-      (ebooks) => this.ebooks = ebooks
-    )
-  }
+  
 
 }

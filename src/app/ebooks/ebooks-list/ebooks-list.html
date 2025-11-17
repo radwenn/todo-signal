@@ -13,7 +13,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (ebook of ebooks; track ebook.id) {
+    @for (ebook of ebookSrvc.ebooks(); track ebook.id) {
         <tr>
         <th scope="row">{{ebook.id}}</th>
         <td>{{ebook.title}}</td>

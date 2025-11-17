@@ -16,7 +16,7 @@ export class EbooksAdd {
   addEbook(f : NgForm){
     //console.log(f);
     const newEbook = {
-      id : this.ebooksSrvc.getLastId() + 1,
+      id : this.ebooksSrvc.lastId() + 1,
       title : f.value.title,
       author : f.value.author,
       price : +f.value.price
